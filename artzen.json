@@ -1,0 +1,64 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "version": 2,
+  "final_space": true,
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "segments": [
+        {
+          "type": "executiontime",
+          "style": "diamond",
+          "leading_diamond": "\ue0b6",
+          "trailing_diamond": "\ue0b4 ",
+          "foreground": "#261e1c",
+          "background": "#d4883b",
+          "properties": {
+            "always_enabled": true,
+            "threshold": 0
+          },
+          "template": "\uf252 {{ .FormattedMs }}"
+        },
+        {
+          "type": "path",
+          "style": "diamond",
+          "leading_diamond": "\ue0b6",
+          "trailing_diamond": "\ue0b4",
+          "foreground": "#261e1c",
+          "background": "#c95b38",
+          "properties": {
+            "style": "folder",
+            "home_icon": "\uf015 "
+          },
+          "template": "\uf07b \uf061 {{ .Path }}"
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "type": "text",
+          "style": "plain",
+          "foreground": "#8c7a70",
+          "template": " \u25cf "
+        },
+        {
+          "type": "status",
+          "style": "plain",
+          "foreground": "#8fa354",
+          "foreground_templates": [
+            "{{ if gt .Code 0 }}#b83a2d{{ end }}"
+          ],
+          "properties": {
+            "always_enabled": true
+          },
+          "template": "\uf04b"
+        }
+      ]
+    }
+  ]
+}
