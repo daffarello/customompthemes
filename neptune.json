@@ -1,0 +1,64 @@
+{
+  "$schema": "https://githubusercontent.com",
+  "version": 2,
+  "final_space": true,
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "segments": [
+        {
+          "type": "executiontime",
+          "style": "diamond",
+          "leading_diamond": "\ue0b6",
+          "trailing_diamond": "\ue0b4 ",
+          "foreground": "#0d1117",
+          "background": "#74a6b5",
+          "properties": {
+            "always_enabled": true,
+            "threshold": 0
+          },
+          "template": "\uf252 {{ .FormattedMs }}"
+        },
+        {
+          "type": "path",
+          "style": "diamond",
+          "leading_diamond": "\ue0b6",
+          "trailing_diamond": "\ue0b4",
+          "foreground": "#0d1117",
+          "background": "#5c7c99",
+          "properties": {
+            "style": "folder",
+            "home_icon": "\uf015 "
+          },
+          "template": "\uf07b \uf061 {{ .Path }}"
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "type": "text",
+          "style": "plain",
+          "foreground": "#53606e",
+          "template": " \u25cf "
+        },
+        {
+          "type": "status",
+          "style": "plain",
+          "foreground": "#d982b5",
+          "foreground_templates": [
+            "{{ if gt .Code 0 }}#e05a6d{{ end }}"
+          ],
+          "properties": {
+            "always_enabled": true
+          },
+          "template": "\uf04b"
+        }
+      ]
+    }
+  ]
+}
